@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A2 English for Nurses — Caring & Communicating with Seniors</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#FAF9F6',
+            sage: {
+              50: '#F2F6F4',
+              100: '#E1EAE5',
+              200: '#C4D6CC',
+              500: '#5C8272',
+              600: '#4A6B5D',
+              700: '#3B564A',
+            },
+            slatewarm: {
+              700: '#3D4844',
+              800: '#2C3531',
+              900: '#1E2421',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #2C3531;
+      -webkit-font-smoothing: antialiased;
+    }
+    .step-transition {
+      animation: fadeSlide 0.35s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar for step nav on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .vocab-highlight {
+      background-color: #E1EAE5;
+      color: #3B564A;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    body.hide-highlights .vocab-highlight {
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+      font-weight: inherit;
+    }
+    .teacher-note {
+      display: none;
+    }
+    body.show-teacher-notes .teacher-note {
+      display: block;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sage-200 selection:text-slatewarm-900">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-alabaster/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-sage-600 text-white flex items-center justify-center font-display font-bold text-sm shadow-sm">
+          A2
+        </div>
+        <div>
+          <h1 class="font-display font-semibold text-slatewarm-900 text-base sm:text-lg leading-tight">
+            Care &amp; Comfort Communication
+          </h1>
+          <p class="text-xs text-stone-500">Practical English for Student Nurses • Senior Care</p>
+        </div>
+      </div>
+
+      <!-- Teacher Mode Toggle & Progress -->
+      <div class="flex items-center gap-3">
+        <button id="teacherToggleBtn" onclick="toggleTeacherNotes()"
+          class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium border border-stone-300 bg-white text-stone-600 hover:border-sage-500 hover:text-sage-700 transition-all shadow-2xs">
+          <span id="teacherDot" class="w-2 h-2 rounded-full bg-stone-300 transition-colors"></span>
+          <span>Teacher Hints</span>
+        </button>
+        <div class="hidden sm:flex items-center gap-2 bg-stone-100 px-3 py-1.5 rounded-xl border border-stone-200/70">
+          <span class="text-xs font-medium text-stone-500">Stage</span>
+          <span id="headerProgressText" class="text-xs font-bold text-sage-700">1 / 9</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal 9-Stage Stepper -->
+    <nav class="max-w-5xl mx-auto px-4 sm:px-6 pb-3 overflow-x-auto no-scrollbar">
+      <div id="stepNavContainer" class="flex items-center gap-1.5 min-w-max">
+        <!-- Populated by JS -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Lesson Workspace -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
+    
+    <!-- ==================== STAGE 1: WARM-UP ==================== -->
+    <section id="stage-1" class="stage-section step-transition space-y-6">
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold tracking-wide uppercase">
+          Stage 1 • Warm-Up (5 mins)
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slatewarm-900">
+          Small Actions, Big Comfort
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+          Before we practice nursing phrases, let’s think about how older adults feel when they receive care at home or in a clinic.
+        </p>
+      </div>
+
+      <!-- Teacher Note -->
+      <div class="teacher-note bg-amber-50/90 border border-amber-200/80 rounded-2xl p-4 text-sm text-amber-900">
+        <p class="font-semibold mb-1">💡 Methodologist Note:</p>
+        <p>Keep the tone warm and personal. Ask the student to answer in simple A2 sentences (Present Simple / Past Simple). Focus on empathy rather than grammar accuracy here.</p>
+      </div>
+
+      <!-- Discussion Cards -->
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="text-xs font-semibold text-sage-600">Question 01</span>
+            <h3 class="font-medium text-slatewarm-900 text-base">
+              Think about a grandparent or an older neighbor. What makes them smile during the day?
+            </h3>
+          </div>
+          <div class="pt-3 border-t border-stone-100">
+            <p class="text-xs text-stone-400 italic">Starter: "My grandmother smiles when..."</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="text-xs font-semibold text-sage-600">Question 02</span>
+            <h3 class="font-medium text-slatewarm-900 text-base">
+              Why is a calm, slow voice important when talking to senior clients?
+            </h3>
+          </div>
+          <div class="pt-3 border-t border-stone-100">
+            <p class="text-xs text-stone-400 italic">Starter: "A slow voice is good because..."</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="text-xs font-semibold text-sage-600">Question 03</span>
+            <h3 class="font-medium text-slatewarm-900 text-base">
+              When you feel sick or tired, what small things help you feel comfortable?
+            </h3>
+          </div>
+          <div class="pt-3 border-t border-stone-100">
+            <p class="text-xs text-stone-400 italic">Starter: "When I am tired, I like..."</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Quick Mood Check -->
+      <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-semibold text-slatewarm-900">Quick Check: What do seniors value most in a nurse?</h3>
+          <span class="text-xs text-stone-400">Select your top 2</span>
+        </div>
+        <div id="warmupChips" class="flex flex-wrap gap-2.5">
+          <button onclick="toggleWarmupChip(this)" class="px-4 py-2.5 rounded-xl border border-stone-200 text-sm font-medium text-stone-700 hover:border-sage-500 transition-all">
+            😊 A warm smile
+          </button>
+          <button onclick="toggleWarmupChip(this)" class="px-4 py-2.5 rounded-xl border border-stone-200 text-sm font-medium text-stone-700 hover:border-sage-500 transition-all">
+            🐢 Patience &amp; no rushing
+          </button>
+          <button onclick="toggleWarmupChip(this)" class="px-4 py-2.5 rounded-xl border border-stone-200 text-sm font-medium text-stone-700 hover:border-sage-500 transition-all">
+            👂 Careful listening
+          </button>
+          <button onclick="toggleWarmupChip(this)" class="px-4 py-2.5 rounded-xl border border-stone-200 text-sm font-medium text-stone-700 hover:border-sage-500 transition-all">
+            🗣️ Clear, polite words
+          </button>
+          <button onclick="toggleWarmupChip(this)" class="px-4 py-2.5 rounded-xl border border-stone-200 text-sm font-medium text-stone-700 hover:border-sage-500 transition-all">
+            🍵 Offering small comforts
+          </button>
+        </div>
+        <p id="warmupFeedback" class="text-sm text-sage-700 font-medium hidden">
+          Great choices! In senior care, how you say something is just as important as the medical care itself.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: INTRO TO THE TOPIC ==================== -->
+    <section id="stage-2" class="stage-section step-transition hidden space-y-6">
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold tracking-wide uppercase">
+          Stage 2 • Topic Hook (5 mins)
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slatewarm-900">
+          The "5-Second Comfort Rule"
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+          In nursing, the first 5 seconds when you enter a room build trust. Compare two ways a nurse can greet Mr. Miller (82 years old).
+        </p>
+      </div>
+
+      <div class="teacher-note bg-amber-50/90 border border-amber-200/80 rounded-2xl p-4 text-sm text-amber-900">
+        <p class="font-semibold mb-1">💡 Methodologist Note:</p>
+        <p>Have the student read both Nurse A and Nurse B aloud. Ask: "Why does Nurse B sound more polite?" Highlight the use of <em>"Would you like..."</em>, <em>"Let me..."</em>, and <em>"Take your time."</em></p>
+      </div>
+
+      <!-- Contrast Cards -->
+      <div class="grid md:grid-cols-2 gap-5">
+        <!-- Approach A -->
+        <div class="bg-white p-6 rounded-2xl border border-stone-200/80 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs font-semibold">Approach A • Rushed</span>
+            <span class="text-lg">⏱️</span>
+          </div>
+          <blockquote class="p-4 rounded-xl bg-stone-50 border border-stone-100 text-stone-700 text-sm leading-relaxed">
+            "Morning. Give me your arm for blood pressure. Drink this water. Are you cold? Tell me fast, I have many patients."
+          </blockquote>
+          <button onclick="revealCard('intro-a')" class="text-xs font-semibold text-sage-600 hover:text-sage-700 underline underline-offset-4">
+            What is the problem here? (Click to reveal)
+          </button>
+          <p id="intro-a" class="hidden text-xs text-rose-700 bg-rose-50 p-3 rounded-xl border border-rose-100">
+            Too direct! Imperatives ("Give me", "Drink") can make senior clients feel stressed or like a burden.
+          </p>
+        </div>
+
+        <!-- Approach B -->
+        <div class="bg-white p-6 rounded-2xl border-2 border-sage-500/40 shadow-2xs space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-lg bg-sage-100 text-sage-700 text-xs font-semibold">Approach B • Caring &amp; Polite</span>
+            <span class="text-lg">🌿</span>
+          </div>
+          <blockquote class="p-4 rounded-xl bg-sage-50/70 border border-sage-100 text-slatewarm-900 text-sm leading-relaxed">
+            "Good morning, Mr. Miller! How are you feeling today? Let’s check your blood pressure. Take your time, no rush. Would you like a warm blanket?"
+          </blockquote>
+          <button onclick="revealCard('intro-b')" class="text-xs font-semibold text-sage-600 hover:text-sage-700 underline underline-offset-4">
+            Why does this work well? (Click to reveal)
+          </button>
+          <p id="intro-b" class="hidden text-xs text-sage-800 bg-sage-50 p-3 rounded-xl border border-sage-200">
+            Soft, respectful, and clear! Using the client's name + polite offers ("Would you like...?") creates instant safety.
+          </p>
+        </div>
+      </div>
+
+      <!-- Golden Formula Box -->
+      <div class="bg-slatewarm-800 text-white p-6 rounded-2xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <p class="text-xs uppercase tracking-wider text-sage-200 font-semibold">Today's Communication Goal</p>
+          <h3 class="font-display text-lg sm:text-xl font-semibold">
+            Greet warmly → Ask before touching → Offer comfort → Reassure
+          </h3>
+        </div>
+        <button onclick="goToStage(3)" class="px-4 py-2.5 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-sm font-medium transition-colors shrink-0">
+          Learn Key Phrases →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: VOCABULARY & PRACTICE ==================== -->
+    <section id="stage-3" class="stage-section step-transition hidden space-y-8">
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold tracking-wide uppercase">
+          Stage 3 • Functional Vocabulary &amp; Practice (15 mins)
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slatewarm-900">
+          Essential Phrases for Senior Care
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base">
+          Click any phrase card to see how and when to use it. Then complete the 3 practice steps below.
+        </p>
+      </div>
+
+      <div class="teacher-note bg-amber-50/90 border border-amber-200/80 rounded-2xl p-4 text-sm text-amber-900">
+        <p class="font-semibold mb-1">💡 Methodologist Note:</p>
+        <p>Drill pronunciation gently (especially linked sounds like <em>"Would you"</em> /wʊdʒuː/ and <em>"Let me"</em> /lemi/). Have the student repeat each phrase with a warm, friendly intonation.</p>
+      </div>
+
+      <!-- 3A: Interactive Phrase Cards -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-semibold text-lg text-slatewarm-900">Part A: Phrase Bank (Click to flip)</h3>
+          <span class="text-xs text-stone-500">8 Core Functional Phrases</span>
+        </div>
+        <div id="vocabGrid" class="grid sm:grid-cols-2 gap-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- 3B: Controlled Practice -->
+      <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Practice 1 • Controlled</span>
+            <h3 class="font-display font-semibold text-lg text-slatewarm-900">Complete the Nurse's Sentences</h3>
+          </div>
+          <button onclick="resetControlled()" class="text-xs font-medium text-stone-500 hover:text-slatewarm-900 px-3 py-1.5 rounded-lg border border-stone-200">
+            Reset
+          </button>
+        </div>
+
+        <div id="controlledContainer" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button onclick="checkControlled()" class="px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium transition-colors shadow-2xs">
+            Check Answers
+          </button>
+          <p id="controlledScore" class="text-sm font-semibold text-sage-700"></p>
+        </div>
+      </div>
+
+      <!-- 3C: Semi-Controlled Practice -->
+      <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs space-y-5">
+        <div class="border-b border-stone-100 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Practice 2 • Semi-Controlled</span>
+          <h3 class="font-display font-semibold text-lg text-slatewarm-900">Make It More Polite!</h3>
+          <p class="text-xs sm:text-sm text-stone-500 mt-1">
+            Rewrite or say these direct instructions in a soft, polite way for a senior client, then check the suggested answer.
+          </p>
+        </div>
+
+        <div id="semiControlledContainer" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- 3D: Freer Practice -->
+      <div class="bg-sage-50/80 p-6 rounded-2xl border border-sage-200/80 space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Practice 3 • Freer Speaking</span>
+          <h3 class="font-display font-semibold text-lg text-slatewarm-900">How Would You Respond?</h3>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">
+            Read the senior client's words and respond naturally using today's phrases + your own ideas.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="bg-white p-4 rounded-xl border border-sage-200/70 space-y-2">
+            <span class="text-xs font-semibold text-stone-400">Situation 1</span>
+            <p class="text-sm font-medium text-slatewarm-900">"Oh dear, my feet are very cold today..."</p>
+            <p class="text-xs text-sage-700 pt-2">👉 Offer comfort &amp; check how they feel.</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-sage-200/70 space-y-2">
+            <span class="text-xs font-semibold text-stone-400">Situation 2</span>
+            <p class="text-sm font-medium text-slatewarm-900">"I'm sorry I walk so slowly to the bathroom."</p>
+            <p class="text-xs text-sage-700 pt-2">👉 Reassure them &amp; offer physical help.</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-sage-200/70 space-y-2">
+            <span class="text-xs font-semibold text-stone-400">Situation 3</span>
+            <p class="text-sm font-medium text-slatewarm-900">"My shoulder feels a little strange when I lift my arm."</p>
+            <p class="text-xs text-sage-700 pt-2">👉 Ask about pain politely.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: PRE-READING ==================== -->
+    <section id="stage-4" class="stage-section step-transition hidden space-y-6">
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold tracking-wide uppercase">
+          Stage 4 • Pre-Reading (4 mins)
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slatewarm-900">
+          Preparing for Real Care Dialogues
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base">
+          You are going to read two short conversations between Nurse Clara and two senior residents, Mrs. Evans and Mr. Rossi.
+        </p>
+      </div>
+
+      <div class="teacher-note bg-amber-50/90 border border-amber-200/80 rounded-2xl p-4 text-sm text-amber-900">
+        <p class="font-semibold mb-1">💡 Methodologist Note:</p>
+        <p>Activate schemata before reading. Ask the student to predict what tasks Nurse Clara needs to do in the morning and afternoon.</p>
+      </div>
+
+      <!-- Prediction Task -->
+      <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs space-y-5">
+        <h3 class="font-display font-semibold text-lg text-slatewarm-900">
+          1. Quick Prediction: Which items do you think appear in the dialogues?
+        </h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="preReadingChecklist">
+          <button onclick="togglePreItem(this, true)" class="p-3.5 rounded-xl border border-stone-200 text-left text-sm font-medium text-stone-700 hover:border-sage-500 transition-all">
+            🩺 Blood pressure cuff
+          </button>
+          <button onclick="togglePreItem(this, true)" class="p-3.5 rounded-xl border border-stone-200 text-left text-sm font-medium text-stone-700 hover:border-sage-500 transition-all">
+            🧶 A warm blanket
+          </button>
+          <button onclick="togglePreItem(this, true)" class="p-3.5 rounded-xl border border-stone-200 text-left text-sm font-medium text-stone-700 hover:border-sage-500 transition-all">
+            💊 Morning pills &amp; water
+          </button>
+          <button onclick="togglePreItem(this, false)" class="p-3.5 rounded-xl border border-stone-200 text-left text-sm font-medium text-stone-700 hover:border-sage-500 transition-all">
+            🖥️ Computer repair
+          </button>
+          <button onclick="togglePreItem(this, true)" class="p-3.5 rounded-xl border border-stone-200 text-left text-sm font-medium text-stone-700 hover:border-sage-500 transition-all">
+            🔔 A call button
+          </button>
+          <button onclick="togglePreItem(this, false)" class="p-3.5 rounded-xl border border-stone-200 text-left text-sm font-medium text-stone-700 hover:border-sage-500 transition-all">
+            🏃 Running shoes
+          </button>
+        </div>
+
+        <!-- Mini Vocabulary Check -->
+        <div class="pt-4 border-t border-stone-100 space-y-3">
+          <h4 class="font-semibold text-sm text-slatewarm-900">2. Helpful Words in the Text:</h4>
+          <div class="grid sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
+              <span class="font-bold text-slatewarm-900 block mb-0.5">sleeve</span>
+              <span class="text-stone-600">The part of a shirt that covers your arm.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
+              <span class="font-bold text-slatewarm-900 block mb-0.5">dizzy</span>
+              <span class="text-stone-600">Feeling like the room is spinning when you stand up.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
+              <span class="font-bold text-slatewarm-900 block mb-0.5">call button</span>
+              <span class="text-stone-600">A small button next to the bed to call the nurse.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: READING ==================== -->
+    <section id="stage-5" class="stage-section step-transition hidden space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold tracking-wide uppercase">
+            Stage 5 • Reading &amp; Pronunciation (10 mins)
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slatewarm-900">
+            In the Care Home: Two Real Dialogues
+          </h2>
+        </div>
+
+        <!-- Toggle Phrase Highlights -->
+        <button id="highlightToggleBtn" onclick="toggleHighlights()"
+          class="px-3.5 py-2 rounded-xl bg-sage-100 text-sage-800 text-xs font-semibold hover:bg-sage-200 transition-colors">
+          ✨ Highlight Useful Phrases: ON
+        </button>
+      </div>
+
+      <div class="teacher-note bg-amber-50/90 border border-amber-200/80 rounded-2xl p-4 text-sm text-amber-900">
+        <p class="font-semibold mb-1">💡 Methodologist Note:</p>
+        <p>Read the dialogues together! Take turns playing Nurse Clara and the senior client. Encourage warm, natural pauses and rising polite intonation on questions.</p>
+      </div>
+
+      <!-- Dialogue Switcher Tabs -->
+      <div class="flex gap-2">
+        <button id="tab-d1" onclick="switchDialogue(1)" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slatewarm-800 text-white transition-all">
+          Dialogue 1: Morning Check-In
+        </button>
+        <button id="tab-d2" onclick="switchDialogue(2)" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:border-sage-500 transition-all">
+          Dialogue 2: Standing Up &amp; Tea
+        </button>
+      </div>
+
+      <!-- Dialogue 1 Card -->
+      <div id="dialogue-1" class="bg-white p-6 sm:p-8 rounded-2xl border border-stone-200/80 shadow-2xs space-y-5">
+        <div class="flex items-center justify-between border-b border-stone-100 pb-4">
+          <div>
+            <h3 class="font-display font-bold text-lg text-slatewarm-900">Morning Check-In &amp; Blood Pressure</h3>
+            <p class="text-xs text-stone-500">Setting: Mrs. Evans's bedroom, 8:30 AM</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-stone-100 text-stone-600 text-xs font-medium">2 Speakers</span>
+        </div>
+
+        <div class="space-y-4 text-sm sm:text-base leading-relaxed">
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-sage-100 text-sage-800 font-semibold text-xs shrink-0 mt-0.5">Nurse Clara</span>
+            <p class="text-slatewarm-900">
+              Good morning, Mrs. Evans! <span class="vocab-highlight">How are you feeling today?</span>
+            </p>
+          </div>
+
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-stone-100 text-stone-700 font-semibold text-xs shrink-0 mt-0.5">Mrs. Evans</span>
+            <p class="text-stone-700">
+              Good morning, Clara. I slept well, thank you, but my left shoulder feels a bit stiff today.
+            </p>
+          </div>
+
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-sage-100 text-sage-800 font-semibold text-xs shrink-0 mt-0.5">Nurse Clara</span>
+            <p class="text-slatewarm-900">
+              I see. <span class="vocab-highlight">Does it hurt here</span> when I gently touch it?
+            </p>
+          </div>
+
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-stone-100 text-stone-700 font-semibold text-xs shrink-0 mt-0.5">Mrs. Evans</span>
+            <p class="text-stone-700">
+              No, not there. Just a little when I lift my arm.
+            </p>
+          </div>
+
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-sage-100 text-sage-800 font-semibold text-xs shrink-0 mt-0.5">Nurse Clara</span>
+            <p class="text-slatewarm-900">
+              Okay, I will tell the doctor. Now, <span class="vocab-highlight">let’s check your blood pressure</span> on your right arm. <span class="vocab-highlight">Let me help you with</span> your sleeve.
+            </p>
+          </div>
+
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-stone-100 text-stone-700 font-semibold text-xs shrink-0 mt-0.5">Mrs. Evans</span>
+            <p class="text-stone-700">
+              Thank you, dear. You are always so gentle.
+            </p>
+          </div>
+
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-sage-100 text-sage-800 font-semibold text-xs shrink-0 mt-0.5">Nurse Clara</span>
+            <p class="text-slatewarm-900">
+              Your blood pressure looks very good! Here are your morning vitamins. <span class="vocab-highlight">Would you like some water</span> with them?
+            </p>
+          </div>
+
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-stone-100 text-stone-700 font-semibold text-xs shrink-0 mt-0.5">Mrs. Evans</span>
+            <p class="text-stone-700">
+              Yes, please. Just a small glass.
+            </p>
+          </div>
+
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-sage-100 text-sage-800 font-semibold text-xs shrink-0 mt-0.5">Nurse Clara</span>
+            <p class="text-slatewarm-900">
+              Here you go. <span class="vocab-highlight">Take your time, no rush.</span> Here is your call button—<span class="vocab-highlight">call me if you need anything.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dialogue 2 Card -->
+      <div id="dialogue-2" class="hidden bg-white p-6 sm:p-8 rounded-2xl border border-stone-200/80 shadow-2xs space-y-5">
+        <div class="flex items-center justify-between border-b border-stone-100 pb-4">
+          <div>
+            <h3 class="font-display font-bold text-lg text-slatewarm-900">Assisting with Movement &amp; Afternoon Comfort</h3>
+            <p class="text-xs text-stone-500">Setting: Mr. Rossi's armchair by the window, 4:00 PM</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-stone-100 text-stone-600 text-xs font-medium">2 Speakers</span>
+        </div>
+
+        <div class="space-y-4 text-sm sm:text-base leading-relaxed">
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-sage-100 text-sage-800 font-semibold text-xs shrink-0 mt-0.5">Nurse Clara</span>
+            <p class="text-slatewarm-900">
+              Hello, Mr. Rossi! It’s getting a little cool near the window. <span class="vocab-highlight">Are you comfortable?</span>
+            </p>
+          </div>
+
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-stone-100 text-stone-700 font-semibold text-xs shrink-0 mt-0.5">Mr. Rossi</span>
+            <p class="text-stone-700">
+              Actually, my knees feel a bit cold, and I would like to walk to the dining room soon.
+            </p>
+          </div>
+
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-sage-100 text-sage-800 font-semibold text-xs shrink-0 mt-0.5">Nurse Clara</span>
+            <p class="text-slatewarm-900">
+              Of course. First, <span class="vocab-highlight">would you like a blanket</span> while we wait five minutes, or shall we stand up slowly now?
+            </p>
+          </div>
+
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-stone-100 text-stone-700 font-semibold text-xs shrink-0 mt-0.5">Mr. Rossi</span>
+            <p class="text-stone-700">
+              Let’s walk now, please. Sometimes I feel a little dizzy when I stand up.
+            </p>
+          </div>
+
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-sage-100 text-sage-800 font-semibold text-xs shrink-0 mt-0.5">Nurse Clara</span>
+            <p class="text-slatewarm-900">
+              Thank you for telling me. <span class="vocab-highlight">Let me help you with</span> your walker. Hold my arm, and <span class="vocab-highlight">take your time, no rush.</span>
+            </p>
+          </div>
+
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-stone-100 text-stone-700 font-semibold text-xs shrink-0 mt-0.5">Mr. Rossi</span>
+            <p class="text-stone-700">
+              Thank you, Clara. I feel steady now.
+            </p>
+          </div>
+
+          <div class="flex gap-3.5">
+            <span class="px-2.5 py-1 h-fit rounded-lg bg-sage-100 text-sage-800 font-semibold text-xs shrink-0 mt-0.5">Nurse Clara</span>
+            <p class="text-slatewarm-900">
+              Wonderful! After dinner, I will bring you some warm chamomile tea. <span class="vocab-highlight">Call me if you need anything</span> before then.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 6: POST-READING ==================== -->
+    <section id="stage-6" class="stage-section step-transition hidden space-y-6">
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold tracking-wide uppercase">
+          Stage 6 • Post-Reading Check (6 mins)
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slatewarm-900">
+          Did You Catch the Details?
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base">
+          Choose True or False based on the two dialogues, then discuss the reflection question.
+        </p>
+      </div>
+
+      <div class="teacher-note bg-amber-50/90 border border-amber-200/80 rounded-2xl p-4 text-sm text-amber-900">
+        <p class="font-semibold mb-1">💡 Methodologist Note:</p>
+        <p>Ask the student to justify why the False statements are wrong (e.g., "She checked her right arm, not her left arm, because her left shoulder hurt").</p>
+      </div>
+
+      <!-- Interactive True/False Quiz -->
+      <div id="postReadingQuiz" class="space-y-3.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Reflection Question -->
+      <div class="bg-sage-50/80 p-6 rounded-2xl border border-sage-200/80 space-y-2">
+        <h3 class="font-display font-semibold text-base text-slatewarm-900">💬 Nursing Reflection</h3>
+        <p class="text-sm text-stone-700 leading-relaxed">
+          In Dialogue 1, why did Nurse Clara check Mrs. Evans's <strong>right</strong> arm instead of her left arm? And in Dialogue 2, why did Mr. Rossi tell Clara he feels dizzy?
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 7: MEDICAL CARD & INTAKE ==================== -->
+    <section id="stage-7" class="stage-section step-transition hidden space-y-8">
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold tracking-wide uppercase">
+          Stage 7 • Medical Card &amp; Patient Intake (12 mins)
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slatewarm-900">
+          Filling In a Patient’s Medical Card
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base">
+          Learn how to ask clear, polite intake questions to record a senior client's personal and medical details accurately.
+        </p>
+      </div>
+
+      <!-- Teacher Note -->
+      <div class="teacher-note bg-amber-50/90 border border-amber-200/80 rounded-2xl p-4 text-sm text-amber-900 space-y-1">
+        <p class="font-semibold">💡 Methodologist Note:</p>
+        <p>Numbers, dates, and spelling names are classic A2 trouble spots. Have the student practice asking <em>"Could you spell that, please?"</em> and repeating numbers back to confirm (e.g., <em>"5-5-5, 0-1-9-4, is that right?"</em>). In Part 3, use the Persona Cards below to play a senior patient while your student interviews you live!</p>
+      </div>
+
+      <!-- Part 1: Key Intake Questions (Mini Phrase Bank) -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-semibold text-lg text-slatewarm-900">Part 1: Key Intake Questions (Click to view tips)</h3>
+          <span class="text-xs text-stone-500">6 Essential Questions</span>
+        </div>
+        <div id="intakePhraseGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Part 2: Controlled Reading-to-Form Practice -->
+      <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Part 2 • Controlled Practice</span>
+            <h3 class="font-display font-semibold text-lg text-slatewarm-900">Read the Patient Note &amp; Complete the Card</h3>
+          </div>
+          <button onclick="resetControlledCard()" class="text-xs font-medium text-stone-500 hover:text-slatewarm-900 px-3 py-1.5 rounded-lg border border-stone-200">
+            Reset Form
+          </button>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Patient Mini-Transcript -->
+          <div class="lg:col-span-5 bg-stone-50 p-5 rounded-2xl border border-stone-200/70 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-sage-100 text-sage-800 text-xs font-semibold">Patient Transcript</span>
+              <span class="text-xs text-stone-400">Read carefully</span>
+            </div>
+            <p class="text-sm text-slatewarm-900 leading-relaxed italic">
+              "Hello, nurse. My full name is <strong>Arthur Pendelton</strong>. I was born on <strong>May 14th, 1946</strong> (14/05/1946). Please write down that I am allergic to <strong>Penicillin</strong>. Every morning, I take <strong>blood pressure pills</strong> with breakfast. If you need to call my family, my emergency contact is my daughter, <strong>Sarah</strong>, and her phone number is <strong>555-0194</strong>. I am visiting today because I have <strong>mild dizziness when standing up</strong>."
+            </p>
+            <div class="pt-2 border-t border-stone-200/70 text-xs text-stone-500">
+              💡 Tip: Check spelling and dates carefully before clicking <strong>Check Medical Card</strong>.
+            </div>
+          </div>
+
+          <!-- Right: Interactive Patient Medical Card -->
+          <div class="lg:col-span-7 bg-alabaster p-5 rounded-2xl border-2 border-sage-200/90 space-y-4">
+            <div class="flex items-center justify-between border-b border-stone-200/80 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-sage-600"></span>
+                <h4 class="font-display font-bold text-sm uppercase tracking-wider text-slatewarm-900">Patient Medical Card #104</h4>
+              </div>
+              <span class="text-[11px] font-medium text-stone-400">Care &amp; Comfort Clinic</span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3.5 text-sm">
+              <!-- Full Name -->
+              <div class="space-y-1">
+                <label class="block text-xs font-semibold text-stone-600">Full Name</label>
+                <input id="mc-name" type="text" placeholder="e.g., John Smith"
+                  class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-slatewarm-900 focus:outline-none focus:border-sage-600" />
+                <p id="fb-mc-name" class="text-[11px] font-medium hidden"></p>
+              </div>
+
+              <!-- Date of Birth -->
+              <div class="space-y-1">
+                <label class="block text-xs font-semibold text-stone-600">Date of Birth (DD/MM/YYYY)</label>
+                <input id="mc-dob" type="text" placeholder="DD/MM/YYYY"
+                  class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-slatewarm-900 focus:outline-none focus:border-sage-600" />
+                <p id="fb-mc-dob" class="text-[11px] font-medium hidden"></p>
+              </div>
+
+              <!-- Allergies -->
+              <div class="space-y-1">
+                <label class="block text-xs font-semibold text-stone-600">Allergies</label>
+                <select id="mc-allergy"
+                  class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-slatewarm-900 focus:outline-none focus:border-sage-600">
+                  <option value="">-- Select allergy --</option>
+                  <option value="None">No known allergies</option>
+                  <option value="Penicillin">Penicillin</option>
+                  <option value="Peanuts">Peanuts</option>
+                  <option value="Aspirin">Aspirin</option>
+                </select>
+                <p id="fb-mc-allergy" class="text-[11px] font-medium hidden"></p>
+              </div>
+
+              <!-- Current Medication -->
+              <div class="space-y-1">
+                <label class="block text-xs font-semibold text-stone-600">Current Medication</label>
+                <select id="mc-meds"
+                  class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-slatewarm-900 focus:outline-none focus:border-sage-600">
+                  <option value="">-- Select medication --</option>
+                  <option value="Painkillers">Painkillers at night</option>
+                  <option value="Blood pressure pills">Blood pressure pills (morning)</option>
+                  <option value="Vitamins only">Vitamins only</option>
+                  <option value="Insulin">Insulin injections</option>
+                </select>
+                <p id="fb-mc-meds" class="text-[11px] font-medium hidden"></p>
+              </div>
+
+              <!-- Emergency Contact & Phone -->
+              <div class="sm:col-span-2 space-y-1">
+                <label class="block text-xs font-semibold text-stone-600">Emergency Contact &amp; Phone</label>
+                <input id="mc-contact" type="text" placeholder="e.g., Daughter Sarah - 555-0194"
+                  class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-slatewarm-900 focus:outline-none focus:border-sage-600" />
+                <p id="fb-mc-contact" class="text-[11px] font-medium hidden"></p>
+              </div>
+
+              <!-- Reason for Visit -->
+              <div class="sm:col-span-2 space-y-1">
+                <label class="block text-xs font-semibold text-stone-600">Reason for Visit / Main Complaint</label>
+                <select id="mc-reason"
+                  class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-slatewarm-900 focus:outline-none focus:border-sage-600">
+                  <option value="">-- Select main complaint --</option>
+                  <option value="Sore throat">Sore throat and cough</option>
+                  <option value="Mild dizziness">Mild dizziness when standing up</option>
+                  <option value="Left knee pain">Left knee pain after walking</option>
+                  <option value="Routine eye check">Routine eye check</option>
+                </select>
+                <p id="fb-mc-reason" class="text-[11px] font-medium hidden"></p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button onclick="checkControlledCard()"
+                class="px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium transition-colors shadow-2xs">
+                Check Medical Card
+              </button>
+              <span id="mc-overall-score" class="text-sm font-semibold text-sage-700"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 3: Live Role-Play Intake Card (Freer Practice) -->
+      <div class="bg-sage-50/80 p-6 rounded-2xl border border-sage-200/80 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Part 3 • Live Role-Play Practice</span>
+            <h3 class="font-display font-semibold text-lg text-slatewarm-900">Live Patient Interview &amp; Blank Intake Card</h3>
+            <p class="text-xs sm:text-sm text-stone-600 mt-1">
+              <strong>Student:</strong> Ask the intake questions out loud and type your patient's answers below. <strong>Teacher/Partner:</strong> Open a Persona Card to answer!
+            </p>
+          </div>
+          <button onclick="togglePersonaDrawer()"
+            class="px-3.5 py-2 rounded-xl bg-white border border-sage-300 text-sage-800 text-xs font-semibold hover:bg-sage-100 transition-colors shadow-2xs">
+            🎭 Toggle Partner Persona Cards
+          </button>
+        </div>
+
+        <!-- Collapsible Persona Cards for Teacher / Partner -->
+        <div id="personaDrawer" class="hidden grid md:grid-cols-2 gap-4 pt-1">
+          <div class="bg-white p-4 rounded-xl border border-amber-200 space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Persona A • Margaret Evans</span>
+              <span class="text-stone-400">Age 78</span>
+            </div>
+            <ul class="space-y-1 text-stone-700">
+              <li><strong>Full Name:</strong> Margaret Evans (spell E-V-A-N-S if asked)</li>
+              <li><strong>Date of Birth:</strong> 22/09/1948</li>
+              <li><strong>Allergies:</strong> Aspirin (gives you a stomach ache)</li>
+              <li><strong>Medication:</strong> Vitamin D and eye drops every evening</li>
+              <li><strong>Emergency Contact:</strong> Son, David Evans — 555-0832</li>
+              <li><strong>Reason for Visit:</strong> Stiff neck and trouble sleeping</li>
+            </ul>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl border border-amber-200 space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Persona B • Walter Brooks</span>
+              <span class="text-stone-400">Age 83</span>
+            </div>
+            <ul class="space-y-1 text-stone-700">
+              <li><strong>Full Name:</strong> Walter Brooks (spell B-R-O-O-K-S if asked)</li>
+              <li><strong>Date of Birth:</strong> 03/11/1943</li>
+              <li><strong>Allergies:</strong> None (no allergies)</li>
+              <li><strong>Medication:</strong> Heart pill once a day after lunch</li>
+              <li><strong>Emergency Contact:</strong> Wife, Helen Brooks — 555-0419</li>
+              <li><strong>Reason for Visit:</strong> Tired legs and dry cough for two days</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Blank Live Medical Card Form -->
+        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200/90 shadow-2xs space-y-4">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+            <h4 class="font-display font-bold text-sm uppercase tracking-wider text-slatewarm-900">New Patient Intake Record</h4>
+            <button onclick="resetLiveCard()" class="text-xs text-stone-500 hover:text-slatewarm-900 underline underline-offset-4">
+              Clear Card
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="space-y-1">
+              <label class="block text-xs font-semibold text-stone-600">Patient Full Name</label>
+              <input id="live-name" type="text" placeholder="Ask: What is your full name?"
+                class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:border-sage-600" />
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-xs font-semibold text-stone-600">Date of Birth</label>
+              <input id="live-dob" type="text" placeholder="Ask: What is your date of birth?"
+                class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:border-sage-600" />
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-xs font-semibold text-stone-600">Allergies</label>
+              <input id="live-allergy" type="text" placeholder="Ask: Do you have any allergies?"
+                class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:border-sage-600" />
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-xs font-semibold text-stone-600">Current Medication</label>
+              <input id="live-meds" type="text" placeholder="Ask: Are you taking any medication?"
+                class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:border-sage-600" />
+            </div>
+
+            <div class="sm:col-span-2 space-y-1">
+              <label class="block text-xs font-semibold text-stone-600">Emergency Contact &amp; Phone Number</label>
+              <input id="live-contact" type="text" placeholder="Ask: Who is your emergency contact?"
+                class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:border-sage-600" />
+            </div>
+
+            <div class="sm:col-span-2 space-y-1">
+              <label class="block text-xs font-semibold text-stone-600">Reason for Visit / How They Feel Today</label>
+              <textarea id="live-reason" rows="2" placeholder="Ask: How can I help you today?"
+                class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:border-sage-600"></textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="completeLiveIntake()"
+              class="px-5 py-2.5 rounded-xl bg-slatewarm-800 hover:bg-slatewarm-900 text-white text-sm font-medium transition-colors shadow-2xs">
+              Complete Intake &amp; Preview Summary
+            </button>
+            <span id="live-status" class="text-xs font-medium text-stone-500">Fill in at least 3 fields to save record</span>
+          </div>
+
+          <!-- Saved Summary Card Output -->
+          <div id="liveSummaryBox" class="hidden mt-4 p-4 rounded-xl bg-sage-50 border border-sage-200 space-y-2 text-xs text-slatewarm-900">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sage-800 uppercase tracking-wider">✓ Official Intake Summary Saved</span>
+              <span class="text-stone-500">Ready for Doctor Review</span>
+            </div>
+            <div id="liveSummaryContent" class="grid sm:grid-cols-2 gap-2 pt-1 text-stone-700"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 8: PRACTICAL SPEAKING ==================== -->
+    <section id="stage-8" class="stage-section step-transition hidden space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold tracking-wide uppercase">
+            Stage 8 • Practical Speaking Role-Play (12 mins)
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slatewarm-900">
+            Real-Life Nursing Role-Plays
+          </h2>
+          <p class="text-stone-600 text-sm sm:text-base">
+            Practice speaking live! Student = Nurse, Teacher = Senior Client. Use the checklist to hit every care goal.
+          </p>
+        </div>
+
+        <!-- Built-in Practice Timer -->
+        <div class="bg-white px-4 py-2.5 rounded-2xl border border-stone-200/90 shadow-2xs flex items-center gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-stone-400 block">Role-Play Timer</span>
+            <span id="timerDisplay" class="font-display font-bold text-lg text-slatewarm-900 tabular-nums">02:00</span>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="timerStartBtn" onclick="toggleTimer()" class="px-3 py-1.5 rounded-lg bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold transition-colors">
+              Start
+            </button>
+            <button onclick="resetTimer()" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-medium transition-colors">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-note bg-amber-50/90 border border-amber-200/80 rounded-2xl p-4 text-sm text-amber-900">
+        <p class="font-semibold mb-1">💡 Methodologist Note:</p>
+        <p>Play the senior client realistically—speak a bit slowly, express a small worry or discomfort, and let the student nurse guide the interaction. Give delayed feedback after each 2-minute round!</p>
+      </div>
+
+      <!-- 3 Role-Play Scenario Cards -->
+      <div class="grid md:grid-cols-3 gap-5">
+        <!-- Scenario 1 -->
+        <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-sage-100 text-sage-800 text-xs font-bold">Scenario 1</span>
+              <span class="text-xs text-stone-400">Morning Care</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slatewarm-900">
+              Morning Medication &amp; Check-In
+            </h3>
+            <div class="text-xs space-y-2 text-stone-600 bg-stone-50 p-3 rounded-xl">
+              <p><strong class="text-slatewarm-900">Nurse Goal:</strong> Greet Mrs. Park (79), ask how she feels, give 2 morning pills with water, and leave the call button.</p>
+              <p><strong class="text-slatewarm-900">Client Cue:</strong> You have a dry throat and feel a bit sleepy.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-stone-100 space-y-1.5">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-sage-700">Useful Phrases:</p>
+            <ul class="text-xs text-stone-600 space-y-1">
+              <li>• How are you feeling today?</li>
+              <li>• Would you like some water?</li>
+              <li>• Call me if you need anything.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Scenario 2 -->
+        <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-sage-100 text-sage-800 text-xs font-bold">Scenario 2</span>
+              <span class="text-xs text-stone-400">Vital Signs</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slatewarm-900">
+              Blood Pressure &amp; Cold Room
+            </h3>
+            <div class="text-xs space-y-2 text-stone-600 bg-stone-50 p-3 rounded-xl">
+              <p><strong class="text-slatewarm-900">Nurse Goal:</strong> Check Mr. Novak's (84) blood pressure, help with his sweater sleeve, and offer a blanket.</p>
+              <p><strong class="text-slatewarm-900">Client Cue:</strong> Your hands are cold and you are nervous about high blood pressure.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-stone-100 space-y-1.5">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-sage-700">Useful Phrases:</p>
+            <ul class="text-xs text-stone-600 space-y-1">
+              <li>• Let’s check your blood pressure.</li>
+              <li>• Let me help you with...</li>
+              <li>• Would you like a blanket?</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Scenario 3 -->
+        <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-sage-100 text-sage-800 text-xs font-bold">Scenario 3</span>
+              <span class="text-xs text-stone-400">Mobility &amp; Pain</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slatewarm-900">
+              Walking to the Garden Chair
+            </h3>
+            <div class="text-xs space-y-2 text-stone-600 bg-stone-50 p-3 rounded-xl">
+              <p><strong class="text-slatewarm-900">Nurse Goal:</strong> Help Mrs. Silva (81) stand up safely, check her knee pain, and reassure her not to rush.</p>
+              <p><strong class="text-slatewarm-900">Client Cue:</strong> Your right knee hurts a little and you feel embarrassed walking slowly.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-stone-100 space-y-1.5">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-sage-700">Useful Phrases:</p>
+            <ul class="text-xs text-stone-600 space-y-1">
+              <li>• Does it hurt here?</li>
+              <li>• Take your time, no rush.</li>
+              <li>• Are you comfortable?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nurse Communication Checklist -->
+      <div class="bg-white p-5 rounded-2xl border border-stone-200/80 flex flex-wrap items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Live Role-Play Checklist:</span>
+        <div class="flex flex-wrap gap-3 text-xs font-medium text-slatewarm-800">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="rounded accent-sage-600 w-4 h-4"> Used client's name
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="rounded accent-sage-600 w-4 h-4"> Asked before helping
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="rounded accent-sage-600 w-4 h-4"> Offered comfort (water/blanket)
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="rounded accent-sage-600 w-4 h-4"> Spoke slowly &amp; warmly
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 9: WRAP-UP ==================== -->
+    <section id="stage-9" class="stage-section step-transition hidden space-y-6">
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold tracking-wide uppercase">
+          Stage 9 • Wrap-Up &amp; Reflection (3 mins)
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slatewarm-900">
+          Lesson Summary &amp; Self-Check
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base">
+          Wonderful work today! Review what you can now do in English with senior patients.
+        </p>
+      </div>
+
+      <!-- Can-Do Self Assessment -->
+      <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-2xs space-y-4">
+        <h3 class="font-display font-semibold text-lg text-slatewarm-900">Can-Do Checklist (Tick what you feel confident with)</h3>
+        <div class="space-y-3 text-sm text-slatewarm-800">
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-stone-50/80 hover:bg-sage-50/60 transition-colors cursor-pointer">
+            <input type="checkbox" class="mt-0.5 rounded accent-sage-600 w-4 h-4">
+            <span>I can greet a senior client warmly and ask how they feel.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-stone-50/80 hover:bg-sage-50/60 transition-colors cursor-pointer">
+            <input type="checkbox" class="mt-0.5 rounded accent-sage-600 w-4 h-4">
+            <span>I can politely offer water, a blanket, or physical assistance.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-stone-50/80 hover:bg-sage-50/60 transition-colors cursor-pointer">
+            <input type="checkbox" class="mt-0.5 rounded accent-sage-600 w-4 h-4">
+            <span>I can explain basic care actions (checking blood pressure) and ask about pain.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-stone-50/80 hover:bg-sage-50/60 transition-colors cursor-pointer">
+            <input type="checkbox" class="mt-0.5 rounded accent-sage-600 w-4 h-4">
+            <span>I can reassure an older patient to take their time and call if they need help.</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Exit Ticket -->
+      <div class="bg-slatewarm-800 text-white p-6 rounded-2xl space-y-4">
+        <div class="space-y-1">
+          <span class="text-xs uppercase tracking-wider text-sage-200 font-semibold">Exit Ticket</span>
+          <h3 class="font-display text-lg font-semibold">Your Favorite Phrase Today</h3>
+          <p class="text-xs text-stone-300">Say or write 1 phrase from today's lesson that you will use in your next clinical practice!</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="exitTicketInput" type="text" placeholder="e.g., Take your time, no rush..."
+            class="flex-1 px-4 py-2.5 rounded-xl bg-slatewarm-900/80 border border-slatewarm-700 text-white placeholder-stone-400 text-sm focus:outline-none focus:border-sage-400" />
+          <button onclick="saveExitTicket()" class="px-5 py-2.5 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-sm font-semibold transition-colors shrink-0">
+            Save Phrase
+          </button>
+        </div>
+        <p id="exitTicketSaved" class="hidden text-xs text-sage-200 font-medium">
+          ✓ Saved! You are ready to bring warmth and clarity to your patients.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Footer -->
+  <footer class="border-t border-stone-200/80 bg-white/80 backdrop-blur-xs py-4 mt-auto">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+      <button id="prevBtn" onclick="changeStage(-1)"
+        class="px-4 py-2 rounded-xl border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-40 disabled:pointer-events-none transition-all">
+        ← Previous
+      </button>
+
+      <span id="footerStageLabel" class="text-xs font-medium text-stone-500 hidden sm:inline">
+        1. Warm-Up
+      </span>
+
+      <button id="nextBtn" onclick="changeStage(1)"
+        class="px-5 py-2 rounded-xl bg-slatewarm-800 hover:bg-slatewarm-900 text-white text-sm font-medium disabled:opacity-40 disabled:pointer-events-none transition-all shadow-2xs">
+        Next Stage →
+      </button>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    // Lesson Stages Metadata (Updated to 9 stages with Medical Card & Intake)
+    const stages = [
+      { id: 1, short: "1. Warm-Up", title: "1. Warm-Up" },
+      { id: 2, short: "2. Topic Intro", title: "2. Topic Intro" },
+      { id: 3, short: "3. Vocabulary", title: "3. Vocabulary & Practice" },
+      { id: 4, short: "4. Pre-Reading", title: "4. Pre-Reading" },
+      { id: 5, short: "5. Reading", title: "5. Reading Dialogues" },
+      { id: 6, short: "6. Post-Reading", title: "6. Post-Reading Check" },
+      { id: 7, short: "7. Medical Card", title: "7. Medical Card & Intake" },
+      { id: 8, short: "8. Speaking", title: "8. Practical Role-Play" },
+      { id: 9, short: "9. Wrap-Up", title: "9. Wrap-Up" }
+    ];
+
+    // Stage 7: Key Intake Questions Data
+    const intakeQuestions = [
+      {
+        question: "What is your full name?",
+        tip: "Add 'Could you spell your last name, please?' for clarity.",
+        sample: "My name is Arthur Pendelton. P-E-N-D-E-L-T-O-N."
+      },
+      {
+        question: "What is your date of birth?",
+        tip: "Listen for day, month, and year. Repeat numbers slowly to confirm.",
+        sample: "It’s the fourteenth of May, nineteen forty-six."
+      },
+      {
+        question: "Do you have any allergies?",
+        tip: "Crucial safety check before giving medicine or food.",
+        sample: "Yes, I am allergic to Penicillin."
+      },
+      {
+        question: "Are you taking any medication?",
+        tip: "Ask 'What pills do you take every day?' if they don't understand.",
+        sample: "Yes, I take blood pressure pills every morning."
+      },
+      {
+        question: "Who is your emergency contact?",
+        tip: "Ask for their relationship (son, daughter, wife) and phone number.",
+        sample: "My daughter Sarah. Her number is 555-0194."
+      },
+      {
+        question: "How can I help you today?",
+        tip: "Warm, open question to learn their main problem or symptom.",
+        sample: "I feel a little dizzy when I stand up."
+      }
+    ];
+
+    // Vocabulary Data
+    const vocabPhrases = [
+      {
+        phrase: "How are you feeling today?",
+        category: "Greeting & Check-in",
+        tip: "Warm, gentle greeting. Better than just 'Are you okay?'",
+        example: "Good morning, Mr. Lee! How are you feeling today?"
+      },
+      {
+        phrase: "Let me help you with...",
+        category: "Offering Physical Support",
+        tip: "Polite way to ask permission before assisting (+ noun).",
+        example: "Let me help you with your coat / your walker."
+      },
+      {
+        phrase: "Take your time, no rush.",
+        category: "Reassurance",
+        tip: "Removes stress when a senior moves or speaks slowly.",
+        example: "Stand up slowly—take your time, no rush."
+      },
+      {
+        phrase: "Would you like some water / a blanket?",
+        category: "Offering Comfort",
+        tip: "Polite offer ('Would you like...?'). Easy to answer Yes/No.",
+        example: "You look a little cold. Would you like a blanket?"
+      },
+      {
+        phrase: "Does it hurt here?",
+        category: "Checking Pain",
+        tip: "Simple, clear question while gently pointing or touching.",
+        example: "Tell me if it is painful. Does it hurt here?"
+      },
+      {
+        phrase: "Let’s check your blood pressure.",
+        category: "Explaining Care",
+        tip: "Uses 'Let’s' (we together) so the patient feels included.",
+        example: "Please relax your arm. Let’s check your blood pressure."
+      },
+      {
+        phrase: "Are you comfortable?",
+        category: "Checking Comfort",
+        tip: "Ask after helping someone sit in a chair or lie in bed.",
+        example: "Here is an extra pillow. Are you comfortable now?"
+      },
+      {
+        phrase: "Call me if you need anything.",
+        category: "Closing & Safety",
+        tip: "Gives peace of mind before you leave the room.",
+        example: "Here is your bell. Call me if you need anything."
+      }
+    ];
+
+    // Controlled Practice Data
+    const controlledItems = [
+      {
+        id: "c1",
+        before: "Good morning, Mrs. Green! ",
+        after: " today?",
+        options: ["How are you feeling", "Does it hurt", "Let me help you"],
+        answer: "How are you feeling"
+      },
+      {
+        id: "c2",
+        before: "Please don't hurry. ",
+        after: ".",
+        options: ["Take your time, no rush", "Let's check your blood pressure", "Are you comfortable"],
+        answer: "Take your time, no rush"
+      },
+      {
+        id: "c3",
+        before: "Your slippers are by the bed. ",
+        after: " your shoes.",
+        options: ["Let me help you with", "Would you like some", "Call me if you"],
+        answer: "Let me help you with"
+      },
+      {
+        id: "c4",
+        before: "I am going to the nurse's desk now. ",
+        after: ".",
+        options: ["Call me if you need anything", "Does it hurt here", "How are you feeling"],
+        answer: "Call me if you need anything"
+      },
+      {
+        id: "c5",
+        before: "You have a dry cough. ",
+        after: "?",
+        options: ["Would you like some water", "Let's check your blood pressure", "Take your time"],
+        answer: "Would you like some water"
+      }
+    ];
+
+    // Semi-Controlled Data
+    const semiControlledItems = [
+      {
+        direct: "❌ \"Drink this water now.\"",
+        hint: "Use: Would you like...?",
+        model: "✅ \"Would you like some water?\""
+      },
+      {
+        direct: "❌ \"Walk faster, please.\"",
+        hint: "Use: Take your time...",
+        model: "✅ \"Take your time, no rush. I am right here with you.\""
+      },
+      {
+        direct: "❌ \"Give me your arm for blood pressure.\"",
+        hint: "Use: Let’s check...",
+        model: "✅ \"Let’s check your blood pressure. Let me help you with your sleeve.\""
+      }
+    ];
+
+    // Post-Reading Quiz Data
+    const postReadingItems = [
+      {
+        statement: "1. Mrs. Evans has pain in her right arm.",
+        isTrue: false,
+        explanation: "False — Her left shoulder feels stiff when she lifts her arm, so Nurse Clara checks her right arm."
+      },
+      {
+        statement: "2. Nurse Clara leaves a call button with Mrs. Evans before leaving.",
+        isTrue: true,
+        explanation: "True — She gives Mrs. Evans the call button and says, 'Call me if you need anything.'"
+      },
+      {
+        statement: "3. Mr. Rossi wants to stay in his chair and use a blanket.",
+        isTrue: false,
+        explanation: "False — He chooses to walk to the dining room right away."
+      },
+      {
+        statement: "4. Mr. Rossi sometimes feels dizzy when he stands up.",
+        isTrue: true,
+        explanation: "True — He tells Clara, so she helps him with his walker and tells him not to rush."
+      }
+    ];
+
+    let currentStage = 1;
+    let timerInterval = null;
+    let timeRemaining = 120; // 2 minutes in seconds
+    let isTimerRunning = false;
+
+    // Initialize App
+    function initApp() {
+      renderStepper();
+      renderVocabCards();
+      renderControlled();
+      renderSemiControlled();
+      renderPostReading();
+      renderIntakeQuestions();
+      updateStageUI();
+    }
+
+    // Render Top Horizontal Stepper
+    function renderStepper() {
+      const container = document.getElementById('stepNavContainer');
+      container.innerHTML = stages.map(s => `
+        <button onclick="goToStage(${s.id})" id="nav-btn-${s.id}"
+          class="px-3 py-1.5 rounded-xl text-xs font-medium transition-all whitespace-nowrap border">
+          ${s.short}
+        </button>
+      `).join('');
+    }
+
+    // Navigate Stages
+    function goToStage(stageNum) {
+      if (stageNum < 1 || stageNum > stages.length) return;
+      currentStage = stageNum;
+      updateStageUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeStage(delta) {
+      goToStage(currentStage + delta);
+    }
+
+    function updateStageUI() {
+      // Show active section
+      document.querySelectorAll('.stage-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById(`stage-${currentStage}`);
+      if (activeSec) {
+        activeSec.classList.remove('hidden');
+      }
+
+      // Update stepper pills
+      stages.forEach(s => {
+        const btn = document.getElementById(`nav-btn-${s.id}`);
+        if (s.id === currentStage) {
+          btn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap bg-sage-600 text-white border-sage-600 shadow-2xs";
+        } else if (s.id < currentStage) {
+          btn.className = "px-3 py-1.5 rounded-xl text-xs font-medium transition-all whitespace-nowrap bg-sage-50 text-sage-800 border-sage-200/80 hover:border-sage-400";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-xl text-xs font-medium transition-all whitespace-nowrap bg-white text-stone-600 border-stone-200/80 hover:border-sage-400";
+        }
+      });
+
+      // Scroll active pill into view on small screens
+      const activePill = document.getElementById(`nav-btn-${currentStage}`);
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      // Update header & footer indicators
+      document.getElementById('headerProgressText').textContent = `${currentStage} / ${stages.length}`;
+      const currentObj = stages.find(s => s.id === currentStage);
+      document.getElementById('footerStageLabel').textContent = currentObj ? currentObj.title : '';
+
+      document.getElementById('prevBtn').disabled = currentStage === 1;
+      document.getElementById('nextBtn').disabled = currentStage === stages.length;
+    }
+
+    // Teacher Notes Toggle
+    function toggleTeacherNotes() {
+      document.body.classList.toggle('show-teacher-notes');
+      const isShowing = document.body.classList.contains('show-teacher-notes');
+      const btn = document.getElementById('teacherToggleBtn');
+      const dot = document.getElementById('teacherDot');
+      if (isShowing) {
+        btn.classList.add('border-amber-400', 'bg-amber-50', 'text-amber-900');
+        dot.classList.remove('bg-stone-300');
+        dot.classList.add('bg-amber-500');
+      } else {
+        btn.classList.remove('border-amber-400', 'bg-amber-50', 'text-amber-900');
+        dot.classList.add('bg-stone-300');
+        dot.classList.remove('bg-amber-500');
+      }
+    }
+
+    // Stage 1: Warm-up Chips
+    function toggleWarmupChip(btn) {
+      btn.classList.toggle('bg-sage-600');
+      btn.classList.toggle('text-white');
+      btn.classList.toggle('border-sage-600');
+      const selectedCount = document.querySelectorAll('#warmupChips .bg-sage-600').length;
+      const fb = document.getElementById('warmupFeedback');
+      if (selectedCount >= 1) {
+        fb.classList.remove('hidden');
+      } else {
+        fb.classList.add('hidden');
+      }
+    }
+
+    // Stage 2: Reveal Cards
+    function revealCard(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+    }
+
+    // Stage 3A: Render Vocabulary Flashcards
+    function renderVocabCards() {
+      const grid = document.getElementById('vocabGrid');
+      grid.innerHTML = vocabPhrases.map((item, idx) => `
+        <div onclick="toggleVocabDetail(${idx})"
+          class="cursor-pointer bg-white p-4 rounded-2xl border border-stone-200/80 hover:border-sage-500 transition-all shadow-2xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-sage-600">${item.category}</span>
+            <span class="text-xs text-stone-400">Tap for tip</span>
+          </div>
+          <p class="font-display font-semibold text-base text-slatewarm-900">"${item.phrase}"</p>
+          <div id="vocab-detail-${idx}" class="hidden pt-2 border-t border-stone-100 text-xs space-y-1 text-stone-600">
+            <p><strong class="text-slatewarm-800">Use:</strong> ${item.tip}</p>
+            <p class="text-sage-700 italic">Example: "${item.example}"</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleVocabDetail(idx) {
+      document.getElementById(`vocab-detail-${idx}`).classList.toggle('hidden');
+    }
+
+    // Stage 3B: Controlled Practice
+    function renderControlled() {
+      const container = document.getElementById('controlledContainer');
+      container.innerHTML = controlledItems.map((item, idx) => `
+        <div id="row-${item.id}" class="p-3.5 rounded-xl bg-stone-50/70 border border-stone-200/70 flex flex-wrap items-center gap-2 text-sm text-slatewarm-900">
+          <span class="font-bold text-stone-400 mr-1">${idx + 1}.</span>
+          <span>${item.before}</span>
+          <select id="select-${item.id}" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white font-medium text-sage-800 focus:outline-none focus:border-sage-600">
+            <option value="">-- choose phrase --</option>
+            ${item.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+          </select>
+          <span>${item.after}</span>
+          <span id="mark-${item.id}" class="ml-auto text-xs font-bold"></span>
+        </div>
+      `).join('');
+    }
+
+    function checkControlled() {
+      let score = 0;
+      controlledItems.forEach(item => {
+        const select = document.getElementById(`select-${item.id}`);
+        const row = document.getElementById(`row-${item.id}`);
+        const mark = document.getElementById(`mark-${item.id}`);
+        row.classList.remove('border-emerald-300', 'bg-emerald-50/50', 'border-rose-300', 'bg-rose-50/50');
+
+        if (select.value === item.answer) {
+          score++;
+          row.classList.add('border-emerald-300', 'bg-emerald-50/50');
+          mark.textContent = "✓ Correct";
+          mark.className = "ml-auto text-xs font-bold text-emerald-700";
+        } else {
+          row.classList.add('border-rose-300', 'bg-rose-50/50');
+          mark.textContent = "✗ Try again";
+          mark.className = "ml-auto text-xs font-bold text-rose-600";
+        }
+      });
+      document.getElementById('controlledScore').textContent = `Score: ${score} / ${controlledItems.length}`;
+    }
+
+    function resetControlled() {
+      document.getElementById('controlledScore').textContent = '';
+      renderControlled();
+    }
+
+    // Stage 3C: Semi-Controlled Practice
+    function renderSemiControlled() {
+      const container = document.getElementById('semiControlledContainer');
+      container.innerHTML = semiControlledItems.map((item, idx) => `
+        <div class="p-4 rounded-xl bg-stone-50/70 border border-stone-200/70 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-sm font-medium text-stone-700">${item.direct}</p>
+            <span class="text-xs text-sage-700 font-medium bg-sage-100/70 px-2.5 py-1 rounded-lg">${item.hint}</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" placeholder="Type or say your polite version..."
+              class="flex-1 px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm focus:outline-none focus:border-sage-500" />
+            <button onclick="document.getElementById('semi-ans-${idx}').classList.toggle('hidden')"
+              class="px-3.5 py-2 rounded-lg bg-white border border-stone-300 hover:border-sage-500 text-xs font-semibold text-slatewarm-800 shrink-0">
+              Show Model Answer
+            </button>
+          </div>
+          <p id="semi-ans-${idx}" class="hidden text-xs font-medium text-emerald-800 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">
+            ${item.model}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    // Stage 4: Pre-Reading Checklist
+    function togglePreItem(btn, isRelevant) {
+      btn.classList.toggle('ring-2');
+      if (isRelevant) {
+        btn.classList.toggle('ring-sage-500');
+        btn.classList.toggle('bg-sage-50');
+      } else {
+        btn.classList.toggle('ring-amber-400');
+        btn.classList.toggle('bg-amber-50');
+      }
+    }
+
+    // Stage 5: Reading Dialogues Switcher & Highlights
+    function switchDialogue(num) {
+      const d1 = document.getElementById('dialogue-1');
+      const d2 = document.getElementById('dialogue-2');
+      const t1 = document.getElementById('tab-d1');
+      const t2 = document.getElementById('tab-d2');
+
+      if (num === 1) {
+        d1.classList.remove('hidden');
+        d2.classList.add('hidden');
+        t1.className = "px-4 py-2 rounded-xl text-sm font-semibold bg-slatewarm-800 text-white transition-all";
+        t2.className = "px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:border-sage-500 transition-all";
+      } else {
+        d1.classList.add('hidden');
+        d2.classList.remove('hidden');
+        t2.className = "px-4 py-2 rounded-xl text-sm font-semibold bg-slatewarm-800 text-white transition-all";
+        t1.className = "px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:border-sage-500 transition-all";
+      }
+    }
+
+    function toggleHighlights() {
+      document.body.classList.toggle('hide-highlights');
+      const isHidden = document.body.classList.contains('hide-highlights');
+      document.getElementById('highlightToggleBtn').textContent = isHidden
+        ? "✨ Highlight Useful Phrases: OFF"
+        : "✨ Highlight Useful Phrases: ON";
+    }
+
+    // Stage 6: Post-Reading Quiz
+    function renderPostReading() {
+      const container = document.getElementById('postReadingQuiz');
+      container.innerHTML = postReadingItems.map((item, idx) => `
+        <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="font-medium text-sm sm:text-base text-slatewarm-900">${item.statement}</p>
+            <div class="flex gap-2">
+              <button onclick="answerPostReading(${idx}, true)" id="pr-true-${idx}"
+                class="px-4 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 hover:border-sage-600 transition-all">
+                True
+              </button>
+              <button onclick="answerPostReading(${idx}, false)" id="pr-false-${idx}"
+                class="px-4 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 hover:border-sage-600 transition-all">
+                False
+              </button>
+            </div>
+          </div>
+          <p id="pr-fb-${idx}" class="hidden text-xs p-3 rounded-xl"></p>
+        </div>
+      `).join('');
+    }
+
+    function answerPostReading(idx, userChoice) {
+      const item = postReadingItems[idx];
+      const fb = document.getElementById(`pr-fb-${idx}`);
+      const trueBtn = document.getElementById(`pr-true-${idx}`);
+      const falseBtn = document.getElementById(`pr-false-${idx}`);
+
+      // Reset buttons
+      [trueBtn, falseBtn].forEach(b => {
+        b.className = "px-4 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 transition-all";
+      });
+
+      const activeBtn = userChoice ? trueBtn : falseBtn;
+      const isCorrect = userChoice === item.isTrue;
+
+      fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-rose-50', 'text-rose-800');
+      if (isCorrect) {
+        activeBtn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+        fb.classList.add('bg-emerald-50', 'text-emerald-800');
+        fb.textContent = `✓ Correct! ${item.explanation}`;
+      } else {
+        activeBtn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+        fb.classList.add('bg-rose-50', 'text-rose-800');
+        fb.textContent = `✗ Not quite. ${item.explanation}`;
+      }
+    }
+
+    // Stage 7: Role-Play Timer
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(timeRemaining / 60)).padStart(2, '0');
+      const secs = String(timeRemaining % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerStartBtn');
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btn.textContent = 'Resume';
+      } else {
+        isTimerRunning = true;
+        btn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          if (timeRemaining > 0) {
+            timeRemaining--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            btn.textContent = 'Done!';
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timeRemaining = 120;
+      updateTimerDisplay();
+      document.getElementById('timerStartBtn').textContent = 'Start';
+    }
+
+    // Stage 8: Exit Ticket
+    function saveExitTicket() {
+      const input = document.getElementById('exitTicketInput');
+      if (input.value.trim().length > 0) {
+        document.getElementById('exitTicketSaved').classList.remove('hidden');
+      }
+    }
+
+    // ==================== STAGE 7: MEDICAL CARD LOGIC ====================
+    function renderIntakeQuestions() {
+      const grid = document.getElementById('intakePhraseGrid');
+      if (!grid) return;
+      grid.innerHTML = intakeQuestions.map((item, idx) => `
+        <div onclick="document.getElementById('intake-tip-${idx}').classList.toggle('hidden')"
+          class="cursor-pointer bg-white p-4 rounded-2xl border border-stone-200/80 hover:border-sage-500 transition-all shadow-2xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-sage-600">Question 0${idx + 1}</span>
+            <span class="text-[11px] text-stone-400">Tap for tip</span>
+          </div>
+          <p class="font-display font-semibold text-sm sm:text-base text-slatewarm-900">"${item.question}"</p>
+          <div id="intake-tip-${idx}" class="hidden pt-2 border-t border-stone-100 text-xs space-y-1 text-stone-600">
+            <p><strong class="text-slatewarm-800">Nurse Tip:</strong> ${item.tip}</p>
+            <p class="text-sage-700 italic">Senior Reply: "${item.sample}"</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkControlledCard() {
+      let score = 0;
+      const total = 6;
+
+      // 1. Name check
+      const nameVal = document.getElementById('mc-name').value.trim().toLowerCase();
+      const nameOk = nameVal.includes('arthur') && nameVal.includes('pendelton');
+      setCardFieldFeedback('mc-name', nameOk, 'Correct: Arthur Pendelton', 'Check spelling: Arthur Pendelton');
+      if (nameOk) score++;
+
+      // 2. DOB check
+      const dobVal = document.getElementById('mc-dob').value.trim().toLowerCase();
+      const dobOk = dobVal.includes('14/05/1946') || (dobVal.includes('14') && dobVal.includes('1946'));
+      setCardFieldFeedback('mc-dob', dobOk, 'Correct: 14/05/1946', 'Expected: 14/05/1946 (May 14, 1946)');
+      if (dobOk) score++;
+
+      // 3. Allergy check
+      const allergyOk = document.getElementById('mc-allergy').value === 'Penicillin';
+      setCardFieldFeedback('mc-allergy', allergyOk, 'Correct: Penicillin', 'Select Penicillin');
+      if (allergyOk) score++;
+
+      // 4. Medication check
+      const medsOk = document.getElementById('mc-meds').value === 'Blood pressure pills';
+      setCardFieldFeedback('mc-meds', medsOk, 'Correct: Blood pressure pills', 'Select Blood pressure pills');
+      if (medsOk) score++;
+
+      // 5. Emergency Contact check
+      const contactVal = document.getElementById('mc-contact').value.trim().toLowerCase();
+      const contactOk = contactVal.includes('sarah') && contactVal.includes('555-0194');
+      setCardFieldFeedback('mc-contact', contactOk, 'Correct: Daughter Sarah (555-0194)', 'Include Sarah and 555-0194');
+      if (contactOk) score++;
+
+      // 6. Reason check
+      const reasonOk = document.getElementById('mc-reason').value === 'Mild dizziness';
+      setCardFieldFeedback('mc-reason', reasonOk, 'Correct: Mild dizziness when standing up', 'Select Mild dizziness');
+      if (reasonOk) score++;
+
+      document.getElementById('mc-overall-score').textContent = `Card Accuracy: ${score} / ${total}`;
+    }
+
+    function setCardFieldFeedback(fieldId, isOk, okMsg, errMsg) {
+      const input = document.getElementById(fieldId);
+      const fb = document.getElementById(`fb-${fieldId}`);
+      input.classList.remove('border-emerald-500', 'bg-emerald-50/40', 'border-rose-400', 'bg-rose-50/40');
+      fb.classList.remove('hidden', 'text-emerald-700', 'text-rose-600');
+
+      if (isOk) {
+        input.classList.add('border-emerald-500', 'bg-emerald-50/40');
+        fb.classList.add('text-emerald-700');
+        fb.textContent = `✓ ${okMsg}`;
+      } else {
+        input.classList.add('border-rose-400', 'bg-rose-50/40');
+        fb.classList.add('text-rose-600');
+        fb.textContent = `✗ ${errMsg}`;
+      }
+    }
+
+    function resetControlledCard() {
+      ['mc-name', 'mc-dob', 'mc-allergy', 'mc-meds', 'mc-contact', 'mc-reason'].forEach(id => {
+        const el = document.getElementById(id);
+        el.value = '';
+        el.classList.remove('border-emerald-500', 'bg-emerald-50/40', 'border-rose-400', 'bg-rose-50/40');
+        const fb = document.getElementById(`fb-${id}`);
+        fb.classList.add('hidden');
+      });
+      document.getElementById('mc-overall-score').textContent = '';
+    }
+
+    function togglePersonaDrawer() {
+      document.getElementById('personaDrawer').classList.toggle('hidden');
+    }
+
+    function completeLiveIntake() {
+      const name = document.getElementById('live-name').value.trim();
+      const dob = document.getElementById('live-dob').value.trim();
+      const allergy = document.getElementById('live-allergy').value.trim();
+      const meds = document.getElementById('live-meds').value.trim();
+      const contact = document.getElementById('live-contact').value.trim();
+      const reason = document.getElementById('live-reason').value.trim();
+
+      const filledCount = [name, dob, allergy, meds, contact, reason].filter(Boolean).length;
+      const statusEl = document.getElementById('live-status');
+
+      if (filledCount < 3) {
+        statusEl.textContent = "Please interview your patient and fill in at least 3 fields first.";
+        statusEl.className = "text-xs font-semibold text-rose-600";
+        return;
+      }
+
+      statusEl.textContent = "✓ Intake card completed!";
+      statusEl.className = "text-xs font-semibold text-emerald-700";
+
+      const summaryBox = document.getElementById('liveSummaryBox');
+      const summaryContent = document.getElementById('liveSummaryContent');
+      summaryContent.innerHTML = `
+        <p><strong>Full Name:</strong> ${name || '—'}</p>
+        <p><strong>Date of Birth:</strong> ${dob || '—'}</p>
+        <p><strong>Allergies:</strong> ${allergy || 'None reported'}</p>
+        <p><strong>Medication:</strong> ${meds || 'None reported'}</p>
+        <p class="sm:col-span-2"><strong>Emergency Contact:</strong> ${contact || '—'}</p>
+        <p class="sm:col-span-2"><strong>Reason for Visit:</strong> ${reason || '—'}</p>
+      `;
+      summaryBox.classList.remove('hidden');
+    }
+
+    function resetLiveCard() {
+      ['live-name', 'live-dob', 'live-allergy', 'live-meds', 'live-contact', 'live-reason'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('liveSummaryBox').classList.add('hidden');
+      const statusEl = document.getElementById('live-status');
+      statusEl.textContent = "Fill in at least 3 fields to save record";
+      statusEl.className = "text-xs font-medium text-stone-500";
+    }
+
+    window.onload = initApp;
+  </script>
+</body>
+</html>
